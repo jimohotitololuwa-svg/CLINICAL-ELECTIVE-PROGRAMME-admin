@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Clinical Elective Programme</title>
+<style>
+  :root{--green:#0d5c3a;--green-d:#08402a;--navy:#0b3a6b;--bg:#eef3f0;--line:#cfd9d3;--err:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:#1c2b24}
+  .top{background:linear-gradient(135deg,var(--green),var(--navy));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .top img{width:48px;background:#fff;border-radius:50%;padding:3px}
+  .top h1{font-size:1.1rem;margin:0;flex:1}
+  .top h1 small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+  .wrap{padding:16px;max-width:1400px;margin:0 auto}
+  .login{max-width:360px;margin:80px auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);text-align:center}
+  .login img{width:80px;margin-bottom:10px}
+  .login h2{margin:0 0 16px;color:var(--green)}
+  input,select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:9px;font-size:.95rem;font-family:inherit;background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--green)}
+  button{padding:11px 18px;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:600;cursor:pointer;font-size:.92rem}
+  button:hover{background:var(--green-d)}
+  button.ghost{background:rgba(255,255,255,.18)}
+  button.ghost:hover{background:rgba(255,255,255,.3)}
+  .login button{width:100%;margin-top:12px}
+  .msg{color:var(--err);font-size:.85rem;margin-top:10px;min-height:1em}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid var(--green)}
+  .stat b{display:block;font-size:1.6rem;color:var(--green)}
+  .stat span{font-size:.78rem;color:#5d6e66}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .bar .s{flex:2;min-width:200px}.bar .f{flex:1;min-width:150px}
+  .tw{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:auto;max-height:70vh}
+  table{border-collapse:collapse;width:100%;font-size:.84rem}
+  th{position:sticky;top:0;background:var(--green);color:#fff;text-align:left;padding:10px;white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid #e4ece7;white-space:nowrap}
+  tr:hover td{background:#f1f8f4}
+  .empty{padding:30px;text-align:center;color:#5d6e66}
+  .hidden{display:none}
+  .count{font-size:.82rem;color:#5d6e66;margin:0 0 8px}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <img src="logo.png" alt="Veritas University">
+  <h2>Admin Login</h2>
+  <input type="password" id="pw" placeholder="Enter admin password" autocomplete="current-password">
+  <button id="loginBtn">Login</button>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<div id="appView" class="hidden">
+  <div class="top">
+    <img src="logo.png" alt="">
+    <h1>Clinical Elective Programme<small>Veritas University Abuja · Admin Dashboard</small></h1>
+    <button class="ghost" id="refreshBtn">Refresh</button>
+    <button class="ghost" id="csvBtn">Export CSV</button>
+    <button class="ghost" id="logoutBtn">Logout</button>
+  </div>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input class="s" id="search" placeholder="Search name, matric, phone, email, hospital, city...">
+      <select class="f" id="deptFilter"><option value="">All departments</option></select>
+      <select class="f" id="stateFilter"><option value="">All elective states</option></select>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tw"><table id="tbl"></table></div>
+  </div>
+</div>
+
+<script>
+/* ====== CONFIG ====== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypqPLA05CcKbbVFtUUp54vl38r-PjcG8e44D4nQcG9XkimY9WijIffifOzHbG1AMVE/exec"; // same URL used in index.html
+/* ==================== */
+const $ = id => document.getElementById(id);
+let HEADERS = [], ROWS = [], VIEW = [];
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function load(pw){
+  const res = await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"list",password:pw})});
+  return res.json();
+}
+
+async function login(pw, silent){
+  $("loginMsg").textContent = silent ? "" : "Checking...";
+  try{
+    const out = await load(pw);
+    if(!out.ok){ sessionStorage.removeItem("adm"); $("loginMsg").textContent = out.error || "Failed"; return; }
+    sessionStorage.setItem("adm", pw);
+    HEADERS = out.headers; ROWS = out.rows;
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    buildFilters(); render();
+  }catch(e){ $("loginMsg").textContent = "Network error. Check the script URL and your connection."; }
+}
+
+function buildFilters(){
+  const uniq = i => [...new Set(ROWS.map(r=>r[i]).filter(Boolean))].sort();
+  const cur = [$("deptFilter").value,$("stateFilter").value];
+  $("deptFilter").innerHTML = '<option value="">All departments</option>'+uniq(8).map(v=>`<option>${esc(v)}</option>`).join("");
+  $("stateFilter").innerHTML = '<option value="">All elective states</option>'+uniq(10).map(v=>`<option>${esc(v)}</option>`).join("");
+  $("deptFilter").value = cur[0]; $("stateFilter").value = cur[1];
+}
+
+function render(){
+  const q = $("search").value.trim().toLowerCase(), d = $("deptFilter").value, st = $("stateFilter").value;
+  VIEW = ROWS.filter(r => (!d||r[8]===d) && (!st||r[10]===st) && (!q || r.join(" ").toLowerCase().includes(q)));
+  // stats
+  const depts = {}; ROWS.forEach(r=>depts[r[8]]=(depts[r[8]]||0)+1);
+  $("stats").innerHTML = `<div class="stat"><b>${ROWS.length}</b><span>Total submissions</span></div>` +
+    Object.keys(depts).map(k=>`<div class="stat"><b>${depts[k]}</b><span>${esc(k)}</span></div>`).join("");
+  $("count").textContent = `Showing ${VIEW.length} of ${ROWS.length} entries`;
+  if(!VIEW.length){ $("tbl").innerHTML = '<tr><td class="empty">No entries found.</td></tr>'; return; }
+  $("tbl").innerHTML = "<thead><tr><th>#</th>"+HEADERS.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr></thead><tbody>"+
+    VIEW.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+}
+
+function csv(){
+  const q = v => '"'+String(v).replace(/"/g,'""')+'"';
+  const lines = [HEADERS.map(q).join(",")].concat(VIEW.map(r=>r.map(q).join(",")));
+  const blob = new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "clinical-elective-entries.csv"; a.click();
+}
+
+$("loginBtn").onclick = () => login($("pw").value);
+$("pw").addEventListener("keydown", e=>{ if(e.key==="Enter") login($("pw").value); });
+$("refreshBtn").onclick = () => login(sessionStorage.getItem("adm"), true);
+$("csvBtn").onclick = csv;
+$("logoutBtn").onclick = () => { sessionStorage.removeItem("adm"); location.reload(); };
+["search","deptFilter","stateFilter"].forEach(id=>$(id).addEventListener("input", render));
+try{ const saved = sessionStorage.getItem("adm"); if(saved) login(saved, true); }catch(e){}
+</script>
+</body>
+</html>
