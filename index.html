@@ -100,16 +100,16 @@ async function login(pw, silent){
 function buildFilters(){
   const uniq = i => [...new Set(ROWS.map(r=>r[i]).filter(Boolean))].sort();
   const cur = [$("deptFilter").value,$("stateFilter").value];
-  $("deptFilter").innerHTML = '<option value="">All departments</option>'+uniq(11).map(v=>`<option>${esc(v)}</option>`).join("");
-  $("stateFilter").innerHTML = '<option value="">All elective states</option>'+uniq(13).map(v=>`<option>${esc(v)}</option>`).join("");
+  $("deptFilter").innerHTML = '<option value="">All departments</option>'+uniq(13).map(v=>`<option>${esc(v)}</option>`).join("");
+  $("stateFilter").innerHTML = '<option value="">All elective states</option>'+uniq(15).map(v=>`<option>${esc(v)}</option>`).join("");
   $("deptFilter").value = cur[0]; $("stateFilter").value = cur[1];
 }
 
 function render(){
   const q = $("search").value.trim().toLowerCase(), d = $("deptFilter").value, st = $("stateFilter").value;
-  VIEW = ROWS.filter(r => (!d||r[11]===d) && (!st||r[13]===st) && (!q || r.join(" ").toLowerCase().includes(q)));
+  VIEW = ROWS.filter(r => (!d||r[13]===d) && (!st||r[15]===st) && (!q || r.join(" ").toLowerCase().includes(q)));
   // stats
-  const depts = {}; ROWS.forEach(r=>depts[r[11]]=(depts[r[11]]||0)+1);
+  const depts = {}; ROWS.forEach(r=>depts[r[13]]=(depts[r[13]]||0)+1);
   $("stats").innerHTML = `<div class="stat"><b>${ROWS.length}</b><span>Total submissions</span></div>` +
     Object.keys(depts).map(k=>`<div class="stat"><b>${depts[k]}</b><span>${esc(k)}</span></div>`).join("");
   $("count").textContent = `Showing ${VIEW.length} of ${ROWS.length} entries`;
