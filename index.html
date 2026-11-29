@@ -4,283 +4,135 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinical Elective Programme | Veritas University Abuja</title>
+<title>Admin | Clinical Elective Programme</title>
 <style>
-  :root{--green:#0d5c3a;--green-d:#08402a;--navy:#0b3a6b;--bg:#eef3f0;--line:#cfd9d3;--err:#c0392b;}
+  :root{--green:#0d5c3a;--green-d:#08402a;--navy:#0b3a6b;--bg:#eef3f0;--line:#cfd9d3;--err:#c0392b}
   *{box-sizing:border-box}
   body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:#1c2b24}
-  .wrap{max-width:720px;margin:0 auto;padding:20px 14px 50px}
-  header{background:linear-gradient(135deg,var(--green),var(--navy));color:#fff;border-radius:14px 14px 0 0;text-align:center;padding:26px 18px}
-  header img{width:92px;height:auto;background:#fff;border-radius:50%;padding:6px}
-  header h1{margin:12px 0 4px;font-size:1.35rem;letter-spacing:.5px}
-  header p{margin:0;opacity:.9;font-size:.92rem}
-  form{background:#fff;border-radius:0 0 14px 14px;padding:22px 20px 26px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-  .field{margin-bottom:20px}
-  label.q,.q{display:block;font-weight:600;margin-bottom:7px;font-size:.96rem}
-  .req{color:var(--err)}
-  input[type=text],input[type=tel],input[type=email],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;font-size:1rem;background:#fff;font-family:inherit}
-  input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(13,92,58,.15)}
-  .hint{font-size:.8rem;color:#5d6e66;margin-top:4px}
-  .section{font-weight:700;color:var(--green);border-bottom:2px solid var(--green);padding-bottom:5px;margin:28px 0 16px;text-transform:uppercase;font-size:.85rem;letter-spacing:.8px}
-  .opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;margin-bottom:8px;cursor:pointer}
-  .opt:hover{border-color:var(--green)}
-  .opt input{accent-color:var(--green);width:18px;height:18px;flex:none}
-  .opt small{color:#5d6e66;display:block;font-size:.78rem}
-  .opt.checked{background:#e8f3ed;border-color:var(--green)}
-  .decl{background:#f3f8f5;border:1.5px solid var(--line);border-radius:9px;padding:13px}
-  .decl label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-  .decl input{accent-color:var(--green);width:19px;height:19px;margin-top:2px;flex:none}
-  .error{color:var(--err);font-size:.8rem;margin-top:5px;display:none}
-  .invalid input[type=text],.invalid input[type=tel],.invalid input[type=email],.invalid select{border-color:var(--err)}
-  .invalid .error{display:block}
-  button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer;margin-top:8px}
+  .top{background:linear-gradient(135deg,var(--green),var(--navy));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .top img{width:48px;background:#fff;border-radius:50%;padding:3px}
+  .top h1{font-size:1.1rem;margin:0;flex:1}
+  .top h1 small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+  .wrap{padding:16px;max-width:1400px;margin:0 auto}
+  .login{max-width:360px;margin:80px auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);text-align:center}
+  .login img{width:80px;margin-bottom:10px}
+  .login h2{margin:0 0 16px;color:var(--green)}
+  input,select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:9px;font-size:.95rem;font-family:inherit;background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--green)}
+  button{padding:11px 18px;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:600;cursor:pointer;font-size:.92rem}
   button:hover{background:var(--green-d)}
-  button:disabled{opacity:.6;cursor:not-allowed}
-  /* overlay */
-  .overlay{position:fixed;inset:0;background:rgba(255,255,255,.96);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;text-align:center;padding:20px}
-  .overlay.show{display:flex}
-  .spin{width:110px;animation:roll 1.4s linear infinite}
-  @keyframes roll{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-  .overlay p{color:var(--green);font-weight:600;margin-top:18px}
-  .success img{width:100px;margin-bottom:14px}
-  .success h2{color:var(--green);margin:0 0 8px}
-  .tick{font-size:3rem;color:var(--green);line-height:1}
-  .success button{width:auto;padding:12px 28px;margin-top:20px}
+  button.ghost{background:rgba(255,255,255,.18)}
+  button.ghost:hover{background:rgba(255,255,255,.3)}
+  .login button{width:100%;margin-top:12px}
+  .msg{color:var(--err);font-size:.85rem;margin-top:10px;min-height:1em}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid var(--green)}
+  .stat b{display:block;font-size:1.6rem;color:var(--green)}
+  .stat span{font-size:.78rem;color:#5d6e66}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .bar .s{flex:2;min-width:200px}.bar .f{flex:1;min-width:150px}
+  .tw{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:auto;max-height:70vh}
+  table{border-collapse:collapse;width:100%;font-size:.84rem}
+  th{position:sticky;top:0;background:var(--green);color:#fff;text-align:left;padding:10px;white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid #e4ece7;white-space:nowrap}
+  tr:hover td{background:#f1f8f4}
+  .empty{padding:30px;text-align:center;color:#5d6e66}
+  .hidden{display:none}
+  .count{font-size:.82rem;color:#5d6e66;margin:0 0 8px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="logo.png" alt="Veritas University Abuja logo">
-    <h1>CLINICAL ELECTIVE PROGRAMME</h1>
-    <p>Veritas University Abuja · Seeking the Truth</p>
-  </header>
 
-  <form id="f" novalidate>
-    <div class="section">Personal Details</div>
-
-    <div class="field" data-f="fullName">
-      <label class="q" for="fullName">Full name (Surname, First name) <span class="req">*</span></label>
-      <input type="text" id="fullName" placeholder="e.g. Adeyemi, Chinedu" autocomplete="name">
-      <div class="error">Please enter your full name.</div>
-    </div>
-
-    <div class="field" data-f="matric">
-      <label class="q" for="matric">Matriculation number <span class="req">*</span></label>
-      <input type="text" id="matric" placeholder="Your matriculation number">
-      <div class="error">Please enter your matriculation number.</div>
-    </div>
-
-    <div class="field" data-f="phone">
-      <label class="q" for="phone">Phone number <span class="req">*</span></label>
-      <input type="tel" id="phone" inputmode="numeric" maxlength="11" placeholder="08012345678">
-      <div class="error">Enter a valid 11-digit phone number.</div>
-    </div>
-
-    <div class="field" data-f="email">
-      <label class="q" for="email">Functional email address <span class="req">*</span></label>
-      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
-      <div class="error">Enter a valid email address.</div>
-    </div>
-
-    <div class="section">During the Break</div>
-
-    <div class="field" data-f="domicileState">
-      <label class="q" for="domicileState">State of domicile during the break <span class="req">*</span></label>
-      <select id="domicileState"></select>
-      <div class="error">Please select a state.</div>
-    </div>
-
-    <div class="field" data-f="domicileCity">
-      <label class="q" for="domicileCity">City of residence during the break <span class="req">*</span></label>
-      <input type="text" id="domicileCity" placeholder="Enter your city">
-      <div class="error">Please enter your city.</div>
-    </div>
-
-    <div class="section">Elective Preferences</div>
-
-    <span class="q">Insert your choice hospitals <span class="req">*</span></span>
-
-    <div class="field" data-f="public1">
-      <label class="q" for="public1">Public Hospital 1</label>
-      <input type="text" id="public1" placeholder="Type the name of the hospital">
-      <div class="error">Please enter the name of Public Hospital 1.</div>
-    </div>
-
-    <div class="field" data-f="public2">
-      <label class="q" for="public2">Public Hospital 2</label>
-      <input type="text" id="public2" placeholder="Type the name of the hospital">
-      <div class="error">Please enter the name of Public Hospital 2.</div>
-    </div>
-
-    <div class="field" data-f="private1">
-      <label class="q" for="private1">Private Hospital</label>
-      <input type="text" id="private1" placeholder="Type the name of the hospital">
-      <div class="error">Please enter the name of the Private Hospital.</div>
-    </div>
-
-    <div class="field" data-f="mission">
-      <label class="q" for="mission">Mission Hospital</label>
-      <input type="text" id="mission" placeholder="Type the name of the hospital">
-      <div class="error">Please enter the name for Mission Hospital.</div>
-    </div>
-
-    <div class="field" data-f="department">
-      <span class="q">Which department would you prefer for your four-week elective? <span class="req">*</span></span>
-      <div id="departments"></div>
-      <div class="error">Please select a department.</div>
-    </div>
-
-    <div class="field" data-f="altDepartment">
-      <span class="q">Alternative department (second choice) <span class="req">*</span></span>
-      <div id="altDepartments"></div>
-      <div class="error">Please choose an alternative department that is different from your first choice.</div>
-    </div>
-
-    <div class="field" data-f="electiveState">
-      <label class="q" for="electiveState">In which state would you most likely undertake your elective? <span class="req">*</span></label>
-      <select id="electiveState"></select>
-      <div class="error">Please select a state.</div>
-    </div>
-
-    <div class="field" data-f="electiveCity">
-      <label class="q" for="electiveCity">In which city would you most likely undertake your elective? <span class="req">*</span></label>
-      <input type="text" id="electiveCity" placeholder="Enter the city">
-      <div class="error">Please enter the city.</div>
-    </div>
-
-    <div class="section">Declaration</div>
-    <div class="field" data-f="declaration">
-      <div class="decl">
-        <label><input type="checkbox" id="declaration"><span>I confirm that the information provided is accurate. <span class="req">*</span></span></label>
-      </div>
-      <div class="error">You must confirm the declaration before submitting.</div>
-    </div>
-
-    <div class="error" id="formMsg" style="font-size:.9rem;font-weight:600;text-align:center;margin-bottom:6px"></div>
-    <button type="submit" id="submitBtn">Submit</button>
-  </form>
+<div id="loginView" class="login">
+  <img src="logo.png" alt="Veritas University">
+  <h2>Admin Login</h2>
+  <input type="password" id="pw" placeholder="Enter admin password" autocomplete="current-password">
+  <button id="loginBtn">Login</button>
+  <div class="msg" id="loginMsg"></div>
 </div>
 
-<!-- Loader -->
-<div class="overlay" id="loader">
-  <img class="spin" src="logo.png" alt="">
-  <p>Submitting your details, please wait...</p>
-</div>
-
-<!-- Success -->
-<div class="overlay success" id="success">
-  <img src="logo.png" alt="">
-  <div class="tick">✔</div>
-  <h2>Thank you for your submission</h2>
-  <div>Your information has been sent to the <strong>Clinical Elective Programme Database</strong>.</div>
-  <button type="button" onclick="location.reload()">Done</button>
+<div id="appView" class="hidden">
+  <div class="top">
+    <img src="logo.png" alt="">
+    <h1>Clinical Elective Programme<small>Veritas University Abuja · Admin Dashboard</small></h1>
+    <button class="ghost" id="refreshBtn">Refresh</button>
+    <button class="ghost" id="csvBtn">Export CSV</button>
+    <button class="ghost" id="logoutBtn">Logout</button>
+  </div>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input class="s" id="search" placeholder="Search name, matric, phone, email, hospital, city...">
+      <select class="f" id="deptFilter"><option value="">All departments</option></select>
+      <select class="f" id="stateFilter"><option value="">All elective states</option></select>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tw"><table id="tbl"></table></div>
+  </div>
 </div>
 
 <script>
 /* ====== CONFIG ====== */
-// Paste your deployed Apps Script Web App URL here:
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypqPLA05CcKbbVFtUUp54vl38r-PjcG8e44D4nQcG9XkimY9WijIffifOzHbG1AMVE/exec";
-
-const DEPARTMENTS = ["Medicine","Surgery","Paediatrics","Obstetrics and Gynaecology"];
-const STATES = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT (Abuja)","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypqPLA05CcKbbVFtUUp54vl38r-PjcG8e44D4nQcG9XkimY9WijIffifOzHbG1AMVE/exec"; // same URL used in index.html
 /* ==================== */
-
 const $ = id => document.getElementById(id);
+let HEADERS = [], ROWS = [], VIEW = [];
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function fillStates(id){
-  $(id).innerHTML = '<option value="">-- Select state --</option>' + STATES.map(s=>`<option>${s}</option>`).join("");
-}
-fillStates("domicileState"); fillStates("electiveState");
-
-$("departments").innerHTML = DEPARTMENTS.map(d=>
-  `<label class="opt"><input type="radio" name="department" value="${d}"><span>${d}</span></label>`).join("");
-
-$("altDepartments").innerHTML = DEPARTMENTS.map(d=>
-  `<label class="opt"><input type="radio" name="altDepartment" value="${d}"><span>${d}</span></label>`).join("");
-
-document.addEventListener("change", e=>{
-  if(e.target.type==="radio"){
-    document.querySelectorAll(`input[name="${e.target.name}"]`).forEach(r=>r.closest(".opt").classList.toggle("checked", r.checked));
-  }
-});
-$("phone").addEventListener("input", e=> e.target.value = e.target.value.replace(/\D/g,""));
-
-function val(name){ const r=document.querySelector(`input[name="${name}"]:checked`); return r?r.value:""; }
-
-function collect(){
-  return {
-    fullName:$("fullName").value.trim(),
-    matric:$("matric").value.trim(),
-    phone:$("phone").value.trim(),
-    email:$("email").value.trim(),
-    domicileState:$("domicileState").value,
-    domicileCity:$("domicileCity").value.trim(),
-    public1:$("public1").value.trim(),
-    public2:$("public2").value.trim(),
-    private1:$("private1").value.trim(),
-    mission:$("mission").value.trim(),
-    department:val("department"),
-    altDepartment:val("altDepartment"),
-    electiveState:$("electiveState").value,
-    electiveCity:$("electiveCity").value.trim(),
-    declaration:$("declaration").checked ? "Confirmed" : ""
-  };
+async function load(pw){
+  const res = await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"list",password:pw})});
+  return res.json();
 }
 
-function validate(d){
-  const bad = {
-    fullName: !d.fullName,
-    matric: !d.matric,
-    phone: !/^\d{11}$/.test(d.phone),
-    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
-    domicileState: !d.domicileState,
-    domicileCity: !d.domicileCity,
-    public1: !d.public1,
-    public2: !d.public2,
-    private1: !d.private1,
-    mission: !d.mission,
-    department: !d.department,
-    altDepartment: !d.altDepartment || d.altDepartment === d.department,
-    electiveState: !d.electiveState,
-    electiveCity: !d.electiveCity,
-    declaration: !d.declaration
-  };
-  let first=null;
-  Object.keys(bad).forEach(k=>{
-    const el=document.querySelector(`[data-f="${k}"]`);
-    el.classList.toggle("invalid", bad[k]);
-    if(bad[k] && !first) first=el;
-  });
-  if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
-  return !first;
-}
-
-$("f").addEventListener("submit", async e=>{
-  e.preventDefault();
-  const d = collect();
-  if(!validate(d)) return;
-  $("submitBtn").disabled = true;
-  $("loader").classList.add("show");
+async function login(pw, silent){
+  $("loginMsg").textContent = silent ? "" : "Checking...";
   try{
-    $("formMsg").style.display = "none";
-    const res = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(d)});
-    const out = await res.json();
-    $("loader").classList.remove("show");
-    if(out.ok){
-      $("success").classList.add("show");
-    }else{
-      $("submitBtn").disabled = false;
-      $("formMsg").textContent = out.error || "Something went wrong. Please try again.";
-      $("formMsg").style.display = "block";
-      $("formMsg").scrollIntoView({behavior:"smooth",block:"center"});
-    }
-  }catch(err){
-    $("loader").classList.remove("show");
-    $("submitBtn").disabled = false;
-    alert("Network error. Please check your connection and try again.");
-  }
-});
+    const out = await load(pw);
+    if(!out.ok){ sessionStorage.removeItem("adm"); $("loginMsg").textContent = out.error || "Failed"; return; }
+    sessionStorage.setItem("adm", pw);
+    HEADERS = out.headers; ROWS = out.rows;
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    buildFilters(); render();
+  }catch(e){ $("loginMsg").textContent = "Network error. Check the script URL and your connection."; }
+}
+
+function buildFilters(){
+  const uniq = i => [...new Set(ROWS.map(r=>r[i]).filter(Boolean))].sort();
+  const cur = [$("deptFilter").value,$("stateFilter").value];
+  $("deptFilter").innerHTML = '<option value="">All departments</option>'+uniq(11).map(v=>`<option>${esc(v)}</option>`).join("");
+  $("stateFilter").innerHTML = '<option value="">All elective states</option>'+uniq(13).map(v=>`<option>${esc(v)}</option>`).join("");
+  $("deptFilter").value = cur[0]; $("stateFilter").value = cur[1];
+}
+
+function render(){
+  const q = $("search").value.trim().toLowerCase(), d = $("deptFilter").value, st = $("stateFilter").value;
+  VIEW = ROWS.filter(r => (!d||r[11]===d) && (!st||r[13]===st) && (!q || r.join(" ").toLowerCase().includes(q)));
+  // stats
+  const depts = {}; ROWS.forEach(r=>depts[r[11]]=(depts[r[11]]||0)+1);
+  $("stats").innerHTML = `<div class="stat"><b>${ROWS.length}</b><span>Total submissions</span></div>` +
+    Object.keys(depts).map(k=>`<div class="stat"><b>${depts[k]}</b><span>${esc(k)}</span></div>`).join("");
+  $("count").textContent = `Showing ${VIEW.length} of ${ROWS.length} entries`;
+  if(!VIEW.length){ $("tbl").innerHTML = '<tr><td class="empty">No entries found.</td></tr>'; return; }
+  $("tbl").innerHTML = "<thead><tr><th>#</th>"+HEADERS.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr></thead><tbody>"+
+    VIEW.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+}
+
+function csv(){
+  const q = v => '"'+String(v).replace(/"/g,'""')+'"';
+  const lines = [HEADERS.map(q).join(",")].concat(VIEW.map(r=>r.map(q).join(",")));
+  const blob = new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "clinical-elective-entries.csv"; a.click();
+}
+
+$("loginBtn").onclick = () => login($("pw").value);
+$("pw").addEventListener("keydown", e=>{ if(e.key==="Enter") login($("pw").value); });
+$("refreshBtn").onclick = () => login(sessionStorage.getItem("adm"), true);
+$("csvBtn").onclick = csv;
+$("logoutBtn").onclick = () => { sessionStorage.removeItem("adm"); location.reload(); };
+["search","deptFilter","stateFilter"].forEach(id=>$(id).addEventListener("input", render));
+try{ const saved = sessionStorage.getItem("adm"); if(saved) login(saved, true); }catch(e){}
 </script>
 </body>
 </html>
